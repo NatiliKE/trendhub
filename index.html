@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TrendQash Dashboard</title>
+    <meta name="description" content="TrendQash - Earn by watching TikTok videos, refer friends, and withdraw your earnings easily. Join now!">
+    <meta name="keywords" content="TrendQash, TikTok, earn money, referral, withdraw, dashboard, Kenya, M-Pesa, trendqash.africa, how to make money on Google">
+    <meta name="author" content="TrendQash">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Open Graph & Twitter Card for SEO and sharing -->
+    <meta property="og:title" content="TrendQash Dashboard">
+    <meta property="og:description" content="Earn by watching TikTok videos, refer friends, and withdraw your earnings easily.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://trendqash.africa/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TrendQash Dashboard">
+    <meta name="twitter:description" content="Earn by watching TikTok videos, refer friends, and withdraw your earnings easily.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #e3f2fd 0%, #fff3e0 100%);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(30, 64, 175, 0.10);
+            padding: 40px 30px 30px 30px;
+            text-align: center;
+            position: relative;
+        }
+        .banner {
+            width: 100%;
+            max-height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+        h1 {
+            color: #1a73e8;
+            margin-bottom: 8px;
+            font-size: 2.1rem;
+        }
+        .username {
+            color: #388e3c;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        p {
+            color: #333;
+            font-size: 18px;
+        }
+        .logout-btn {
+            margin-top: 30px;
+            background: #e84545;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .logout-btn:hover {
+            background: #b83232;
+        }
+        input[type="text"] {
+            width: 70%;
+            padding: 7px;
+            border-radius: 4px;
+            border: 1px solid #b3c6e7;
+            margin: 10px 0;
+            font-size: 15px;
+        }
+        .section {
+            margin: 22px 0;
+            border-radius: 10px;
+            padding: 22px 14px;
+            box-shadow: 0 2px 8px rgba(26,115,232,0.04);
+        }
+        .referral-section {
+            background: linear-gradient(90deg, #e3f2fd 70%, #bbdefb 100%);
+        }
+        .watch-section {
+            background: linear-gradient(90deg, #fff3e0 70%, #ffe0b2 100%);
+        }
+        .withdraw-section {
+            background: linear-gradient(90deg, #e8f5e9 70%, #c8e6c9 100%);
+        }
+        .copy-btn {
+            background: #1976d2;
+            color: #fff;
+            border: none;
+            padding: 7px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover {
+            background: #125ea2;
+        }
+        .withdraw-btn {
+            background: #43a047;
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.2s;
+        }
+        .withdraw-btn:hover {
+            background: #2e7d32;
+        }
+        .watch-btn {
+            background: #ff9800;
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.2s;
+        }
+        .watch-btn:hover {
+            background: #e65100;
+        }
+        .tiktok-img {
+            width: 60px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+        }
+        /* Modal styles */
+        #mpesaModal {
+            display:none;
+            position:fixed;
+            top:0;left:0;width:100vw;height:100vh;
+            background:rgba(0,0,0,0.4);
+            z-index:1000;
+        }
+        #mpesaModal .modal-content {
+            background:#fff;
+            padding:30px 20px;
+            border-radius:14px;
+            max-width:350px;
+            margin:100px auto;
+            text-align:center;
+            position:relative;
+            box-shadow: 0 4px 24px rgba(67,160,71,0.10);
+        }
+        #mpesaModal input[type="text"], #mpesaModal input[type="number"] {
+            width:90%;
+            padding:8px;
+            margin:10px 0;
+            border-radius:5px;
+            border:1px solid #ccc;
+            font-size: 15px;
+        }
+        #mpesaModal button {
+            margin-top: 8px;
+        }
+        /* Payment overlay */
+        #paymentOverlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+        }
+        #paymentOverlay .payment-content {
+            background: #fff;
+            padding: 32px 24px;
+            border-radius: 14px;
+            max-width: 370px;
+            margin: 120px auto;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 24px rgba(26,115,232,0.10);
+        }
+        #paymentOverlay .pay-btn {
+            background: #1976d2;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+        #paymentOverlay .pay-btn:hover {
+            background: #125ea2;
+        }
+        #paymentOverlay .paid-btn {
+            background: #43a047;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+        #paymentOverlay .paid-btn:hover {
+            background: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="dashboard" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" alt="TrendQash Banner" class="banner">
+        <div class="username" id="displayUsername"></div>
+        <h1>Welcome to TrendQash Agencies Dashboard!</h1>
+        <p>You are now logged in.</p>
+
+        <!-- Referral Link Section -->
+        <div class="section referral-section">
+            <strong>Your Referral Link:</strong><br>
+            <input type="text" id="refLink" readonly>
+            <button class="copy-btn" onclick="copyReferral()">Copy</button>
+            <span id="copyMsg" style="color:#388e3c;margin-left:10px;display:none;">Copied!</span>
+        </div>
+
+        <!-- Watch Videos Section -->
+        <div class="section watch-section">
+            <img src="https://cdn-icons-png.flaticon.com/512/3046/3046122.png" alt="TikTok" class="tiktok-img">
+            <strong>Watch Videos & Earn</strong>
+            <div style="margin:12px 0;">
+                <button 
+                    class="watch-btn"
+                    onclick="window.open('https://www.tiktok.com/foryou', '_blank')"
+                >Watch Now on TikTok</button>
+            </div>
+            <small style="color:#b26a00;">Earn rewards by watching sponsored TikTok videos!</small>
+        </div>
+
+        <!-- Withdraw Section -->
+        <div class="section withdraw-section">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Withdraw" style="width:48px;margin-bottom:8px;">
+            <strong>Withdraw Earnings</strong>
+            <div style="margin:12px 0;">
+                <button class="withdraw-btn" onclick="showMpesaPrompt()">Withdraw</button>
+            </div>
+            <small style="color:#2e7d32;">Minimum withdrawal: $10</small>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- M-Pesa Modal -->
+    <div id="mpesaModal">
+        <div class="modal-content">
+            <h3 style="color:#43a047;">Withdraw via M-Pesa</h3>
+            <input type="text" id="mpesaPhone" placeholder="M-Pesa Phone Number"><br>
+            <input type="number" id="mpesaAmount" placeholder="Amount (min $10)"><br>
+            <button onclick="submitMpesa()" style="background:#43a047;color:#fff;border:none;padding:10px 25px;border-radius:4px;cursor:pointer;">Submit</button>
+            <button onclick="closeMpesaPrompt()" style="background:#e84545;color:#fff;border:none;padding:10px 25px;border-radius:4px;cursor:pointer;margin-left:10px;">Cancel</button>
+            <div id="mpesaMsg" style="margin-top:10px;"></div>
+        </div>
+    </div>
+
+    <!-- Payment Overlay -->
+    <div id="paymentOverlay">
+        <div class="payment-content">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Pay" style="width:60px;margin-bottom:12px;">
+            <h2 style="color:#e84545;">Payment Required</h2>
+            <p style="font-size:17px;">
+                To access your dashboard, please pay <b>Ksh 1500</b> via M-Pesa to <b style="color:#1976d2;">0742975339</b>.<br>
+                Your account will be active after payment.
+            </p>
+            <p style="font-size:15px;color:#888;">After payment, click the button below:</p>
+            <button class="paid-btn" onclick="confirmPayment()">I Have Paid</button>
+            <button class="logout-btn" onclick="logout()" style="margin-left:10px;">Logout</button>
+            <div id="payMsg" style="margin-top:12px;color:#43a047;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Set username to 'natilike'
+        localStorage.setItem('username', 'natilike');
+
+        // Payment check (simulate with localStorage)
+        function showDashboardOrPayment() {
+            if (localStorage.getItem('paid1500') === 'yes') {
+                document.getElementById('dashboard').style.display = 'block';
+                document.getElementById('paymentOverlay').style.display = 'none';
+            } else {
+                document.getElementById('dashboard').style.display = 'none';
+                document.getElementById('paymentOverlay').style.display = 'block';
+            }
+        }
+        showDashboardOrPayment();
+
+        // Display username and referral link
+        window.onload = function() {
+            let username = localStorage.getItem('username') || 'natilike';
+            document.getElementById('displayUsername').innerText = username;
+            document.getElementById('refLink').value = 'https://trendqash.africa/ref/' + username;
+        };
+
+        function copyReferral() {
+            var copyText = document.getElementById("refLink");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            document.execCommand("copy");
+            document.getElementById("copyMsg").style.display = "inline";
+            setTimeout(function() {
+                document.getElementById("copyMsg").style.display = "none";
+            }, 1500);
+        }
+
+        // M-Pesa Prompt Functions
+        function showMpesaPrompt() {
+            document.getElementById('mpesaModal').style.display = 'block';
+            document.getElementById('mpesaMsg').innerHTML = '';
+            document.getElementById('mpesaPhone').value = '';
+            document.getElementById('mpesaAmount').value = '';
+        }
+        function closeMpesaPrompt() {
+            document.getElementById('mpesaModal').style.display = 'none';
+        }
+        function submitMpesa() {
+            var phone = document.getElementById('mpesaPhone').value.trim();
+            var amount = parseFloat(document.getElementById('mpesaAmount').value);
+            var msg = document.getElementById('mpesaMsg');
+            if (!phone.match(/^(\+254|0)\d{9}$/)) {
+                msg.style.color = 'red';
+                msg.innerText = 'Enter a valid M-Pesa phone number.';
+                return;
+            }
+            if (isNaN(amount) || amount < 10) {
+                msg.style.color = 'red';
+                msg.innerText = 'Minimum withdrawal is $10.';
+                return;
+            }
+            msg.style.color = 'green';
+            msg.innerText = 'Withdrawal request sent!';
+            setTimeout(closeMpesaPrompt, 1500);
+        }
+
+        // Payment overlay logic
+        function confirmPayment() {
+            // In real app, verify payment here!
+            document.getElementById('payMsg').innerText = "Payment confirmed! Redirecting...";
+            localStorage.setItem('paid1500', 'yes');
+            setTimeout(function() {
+                showDashboardOrPayment();
+            }, 1200);
+        }
+
+        function logout() {
+            localStorage.removeItem('paid1500');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
